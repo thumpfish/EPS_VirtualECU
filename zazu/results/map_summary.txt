@@ -1,0 +1,46 @@
+EPS Virtual ECU - Zazu/Renode scenario: map
+========================================================================
+Renode: Renode v1.15.3.8239
+Platform: C:\Users\Administrator\.ac6-zazu\templates\STM32F4_Discovery\platform\STM32F4_Discovery.repl
+ELF: C:\Users\Administrator\Desktop\STM32Project\EPS_VirtualECU\build\EPS_VirtualECU.elf
+ELF SHA256: 5c7e958ef447c9a7fd24eff35b26ed7fae7e4b25119292ef96dcd9b79d3ecb03
+Renode script: C:\Users\Administrator\Desktop\STM32Project\EPS_VirtualECU\zazu\results\map.resc
+UART log: C:\Users\Administrator\Desktop\STM32Project\EPS_VirtualECU\zazu\results\map_uart.log
+
+Command sequence:
+  <boot>: run 1s
+  EN 1: run 1s
+  SPD 0: run 1s
+  TRQ 0: run 1s
+  TRQ 1: run 1s
+  TRQ 3: run 1s
+  TRQ 8: run 1s
+  TRQ 15: run 1s
+  TRQ -1: run 1s
+  TRQ -3: run 1s
+  TRQ -8: run 1s
+  TRQ -15: run 1s
+
+Telemetry:
+  samples: 600
+  tick: 0 -> 11927 (~11.93s of control ticks)
+  nonzero fault bits: none
+  max |actual_mA|: 20265
+  max |target_mA|: 20000
+  max temp_mC: 27390
+
+Final sample:
+  tick=11927, enabled=1, faults=0, torque1_mNm=-15000, torque2_mNm=-15000, torque_mNm=-15000, angle_mdeg=-158474, speed_mkmh=0, target_mA=-20000, actual_mA=-19999, duty_m=-250, temp_mC=27390, sim=1, adc1=0, adc2=0, sim_trq_mNm=-15000
+
+Transitions:
+  ticks 0..3919 | sim_trq_mNm=0 | target=0mA actual=0mA angle=0mdeg temp=25000mC
+  ticks 3939..4920 | sim_trq_mNm=1000 | target=2000mA actual=1999mA angle=11070mdeg temp=25007mC
+  ticks 4940..5921 | sim_trq_mNm=3000 | target=6000mA actual=5999mA angle=33217mdeg temp=25077mC
+  ticks 5941..6922 | sim_trq_mNm=8000 | target=14000mA actual=13999mA angle=87056mdeg temp=25458mC
+  ticks 6942..7923 | sim_trq_mNm=15000 | target=20000mA actual=19999mA angle=158474mdeg temp=26235mC
+  ticks 7943..8924 | sim_trq_mNm=-1000 | target=-2000mA actual=-1998mA angle=-10972mdeg temp=26234mC
+  ticks 8944..9925 | sim_trq_mNm=-3000 | target=-6000mA actual=-5999mA angle=-33217mdeg temp=26279mC
+  ticks 9945..10926 | sim_trq_mNm=-8000 | target=-14000mA actual=-13999mA angle=-87056mdeg temp=26637mC
+  ticks 10946..11927 | sim_trq_mNm=-15000 | target=-20000mA actual=-19999mA angle=-158474mdeg temp=27390mC
+
+Boundary: Zazu/Renode model-in-the-loop data, not real-board measurement.

@@ -1,0 +1,24 @@
+# Build outputs
+build/
+*.o
+*.d
+*.elf
+*.hex
+*.bin
+*.map
+
+# IDE / editor local settings
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+
+# Unused CMSIS libraries/docs (only CMSIS/Include and CMSIS/Device headers are needed by the Makefile)
+Drivers/CMSIS/Lib/
+Drivers/CMSIS/DSP/
+Drivers/CMSIS/NN/
+Drivers/CMSIS/Core_A/
+Drivers/CMSIS/RTOS/
+Drivers/CMSIS/RTOS2/
+Drivers/CMSIS/docs/

@@ -1,0 +1,32 @@
+using sysbus
+mach create "EPS_VirtualECU_map"
+machine LoadPlatformDescription @C:/Users/Administrator/.ac6-zazu/templates/STM32F4_Discovery/platform/STM32F4_Discovery.repl
+sysbus LoadELF @C:/Users/Administrator/Desktop/STM32Project/EPS_VirtualECU/build/EPS_VirtualECU.elf
+sysbus.timer3 Frequency 84000000
+sysbus.timer7 Frequency 84000000
+sysbus.usart2 CreateFileBackend @C:/Users/Administrator/Desktop/STM32Project/EPS_VirtualECU/zazu/results/map_uart.log true
+emulation SetGlobalQuantum "0.00003"
+emulation RunFor "00:00:01"
+sysbus.usart2 WriteLine "EN 1"
+emulation RunFor "00:00:01"
+sysbus.usart2 WriteLine "SPD 0"
+emulation RunFor "00:00:01"
+sysbus.usart2 WriteLine "TRQ 0"
+emulation RunFor "00:00:01"
+sysbus.usart2 WriteLine "TRQ 1"
+emulation RunFor "00:00:01"
+sysbus.usart2 WriteLine "TRQ 3"
+emulation RunFor "00:00:01"
+sysbus.usart2 WriteLine "TRQ 8"
+emulation RunFor "00:00:01"
+sysbus.usart2 WriteLine "TRQ 15"
+emulation RunFor "00:00:01"
+sysbus.usart2 WriteLine "TRQ -1"
+emulation RunFor "00:00:01"
+sysbus.usart2 WriteLine "TRQ -3"
+emulation RunFor "00:00:01"
+sysbus.usart2 WriteLine "TRQ -8"
+emulation RunFor "00:00:01"
+sysbus.usart2 WriteLine "TRQ -15"
+emulation RunFor "00:00:01"
+quit

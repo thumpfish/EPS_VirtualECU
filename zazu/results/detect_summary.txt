@@ -1,0 +1,61 @@
+EPS Virtual ECU - Zazu/Renode scenario: detect
+========================================================================
+Renode: Renode v1.15.3.8239
+Platform: C:\Users\Administrator\.ac6-zazu\templates\STM32F4_Discovery\platform\STM32F4_Discovery.repl
+ELF: C:\Users\Administrator\Desktop\STM32Project\EPS_VirtualECU\build\EPS_VirtualECU.elf
+ELF SHA256: 5c7e958ef447c9a7fd24eff35b26ed7fae7e4b25119292ef96dcd9b79d3ecb03
+Renode script: C:\Users\Administrator\Desktop\STM32Project\EPS_VirtualECU\zazu\results\detect.resc
+UART log: C:\Users\Administrator\Desktop\STM32Project\EPS_VirtualECU\zazu\results\detect_uart.log
+
+Command sequence:
+  <boot>: run 1s
+  EN 1: run 1s
+  SPD 40: run 1s
+  TRQ 5.0: run 1s
+  FAULT 7: run 1s
+  CLR: run 1s
+  EN 1: run 1s
+  FAULT 8: run 1s
+  CLR: run 1s
+  EN 1: run 1s
+  FAULT 9: run 1s
+  CLR: run 1s
+  EN 1: run 1s
+  FAULT 10: run 1s
+  CLR: run 1s
+  EN 1: run 1s
+
+Telemetry:
+  samples: 800
+  tick: 0 -> 15931 (~15.93s of control ticks)
+  nonzero fault bits: [1, 2, 4, 8]
+  max |actual_mA|: 35000
+  max |target_mA|: 7513
+  max temp_mC: 120000
+
+Final sample:
+  tick=15931, enabled=1, faults=0, torque1_mNm=5000, torque2_mNm=5000, torque_mNm=5000, angle_mdeg=53482, speed_mkmh=40000, target_mA=7513, actual_mA=7513, duty_m=93, temp_mC=25109, sim=1, adc1=0, adc2=0, sim_trq_mNm=5000
+
+Transitions:
+  ticks 0..0 | faults=0, enabled=0 | target=0mA actual=0mA angle=0mdeg temp=25000mC
+  ticks 15..4019 | faults=0, enabled=1 | target=7513mA actual=7513mA angle=53476mdeg temp=120000mC
+  ticks 4039..4920 | faults=8, enabled=0 | target=0mA actual=0mA angle=47749mdeg temp=120000mC
+  ticks 4940..5921 | faults=0, enabled=0 | target=0mA actual=0mA angle=47746mdeg temp=25000mC
+  ticks 5941..6942 | faults=0, enabled=1 | target=7513mA actual=35000mA angle=53483mdeg temp=25112mC
+  ticks 6962..7923 | faults=4, enabled=0 | target=0mA actual=35000mA angle=66456mdeg temp=26270mC
+  ticks 7943..8924 | faults=0, enabled=0 | target=0mA actual=0mA angle=47753mdeg temp=25000mC
+  ticks 8944..9945 | faults=0, enabled=1 | target=7513mA actual=7513mA angle=53483mdeg temp=25112mC
+  ticks 9965..10926 | faults=2, enabled=0 | target=0mA actual=0mA angle=47748mdeg temp=25111mC
+  ticks 10946..11927 | faults=0, enabled=0 | target=0mA actual=0mA angle=47746mdeg temp=25000mC
+  ticks 11947..12948 | faults=0, enabled=1 | target=7513mA actual=7513mA angle=53483mdeg temp=25112mC
+  ticks 12968..13929 | faults=1, enabled=0 | target=0mA actual=0mA angle=47748mdeg temp=25110mC
+  ticks 13949..14930 | faults=0, enabled=0 | target=0mA actual=0mA angle=47746mdeg temp=25000mC
+  ticks 14950..15931 | faults=0, enabled=1 | target=7513mA actual=7513mA angle=53482mdeg temp=25109mC
+
+Detection evidence (first sample of each fault):
+  tick 4039: faults=8 torque1=5000mNm torque2=5000mNm actual=3681mA temp=120000mC enabled=0
+  tick 6962: faults=4 torque1=5000mNm torque2=5000mNm actual=35000mA temp=25133mC enabled=0
+  tick 9965: faults=2 torque1=5000mNm torque2=10000mNm actual=143mA temp=25113mC enabled=0
+  tick 12968: faults=1 torque1=20000mNm torque2=20000mNm actual=83mA temp=25112mC enabled=0
+
+Boundary: Zazu/Renode model-in-the-loop data, not real-board measurement.

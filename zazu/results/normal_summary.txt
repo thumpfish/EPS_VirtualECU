@@ -1,0 +1,33 @@
+EPS Virtual ECU - Zazu/Renode scenario: normal
+========================================================================
+Renode: Renode v1.15.3.8239
+Platform: C:\Users\Administrator\.ac6-zazu\templates\STM32F4_Discovery\platform\STM32F4_Discovery.repl
+ELF: C:\Users\Administrator\Desktop\STM32Project\EPS_VirtualECU\build\EPS_VirtualECU.elf
+ELF SHA256: 5c7e958ef447c9a7fd24eff35b26ed7fae7e4b25119292ef96dcd9b79d3ecb03
+Renode script: C:\Users\Administrator\Desktop\STM32Project\EPS_VirtualECU\zazu\results\normal.resc
+UART log: C:\Users\Administrator\Desktop\STM32Project\EPS_VirtualECU\zazu\results\normal_uart.log
+
+Command sequence:
+  <boot>: run 1s
+  EN 1: run 1s
+  SPD 40: run 1s
+  TRQ 5.0: run 2s
+
+Telemetry:
+  samples: 250
+  tick: 0 -> 4920 (~4.92s of control ticks)
+  nonzero fault bits: none
+  max |actual_mA|: 7712
+  max |target_mA|: 7513
+  max temp_mC: 25219
+
+Final sample:
+  tick=4920, enabled=1, faults=0, torque1_mNm=5000, torque2_mNm=5000, torque_mNm=5000, angle_mdeg=53486, speed_mkmh=40000, target_mA=7513, actual_mA=7513, duty_m=93, temp_mC=25219, sim=1, adc1=0, adc2=0, sim_trq_mNm=5000
+
+Transitions:
+  ticks 0..0 | enabled=0, sim_trq_mNm=0, speed_mkmh=0 | target=0mA actual=0mA angle=0mdeg temp=25000mC
+  ticks 15..1917 | enabled=1, sim_trq_mNm=0, speed_mkmh=0 | target=0mA actual=0mA angle=0mdeg temp=25000mC
+  ticks 1937..2918 | enabled=1, sim_trq_mNm=0, speed_mkmh=40000 | target=0mA actual=0mA angle=0mdeg temp=25000mC
+  ticks 2938..4920 | enabled=1, sim_trq_mNm=5000, speed_mkmh=40000 | target=7513mA actual=7513mA angle=53486mdeg temp=25219mC
+
+Boundary: Zazu/Renode model-in-the-loop data, not real-board measurement.

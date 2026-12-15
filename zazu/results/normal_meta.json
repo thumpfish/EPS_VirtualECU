@@ -1,0 +1,31 @@
+{
+  "scenario": "normal",
+  "timestamp": "2026-10-25 13:54:39",
+  "renode": "C:\\Users\\Administrator\\.ac6-zazu\\renode\\bin\\Renode.exe",
+  "platform": "C:\\Users\\Administrator\\.ac6-zazu\\templates\\STM32F4_Discovery\\platform\\STM32F4_Discovery.repl",
+  "elf": "C:\\Users\\Administrator\\Desktop\\STM32Project\\EPS_VirtualECU\\build\\EPS_VirtualECU.elf",
+  "elf_sha256": "5c7e958ef447c9a7fd24eff35b26ed7fae7e4b25119292ef96dcd9b79d3ecb03",
+  "steps": [
+    {
+      "command": null,
+      "seconds": 1
+    },
+    {
+      "command": "EN 1",
+      "seconds": 1
+    },
+    {
+      "command": "SPD 40",
+      "seconds": 1
+    },
+    {
+      "command": "TRQ 5.0",
+      "seconds": 2
+    }
+  ],
+  "wall_time_s": 8.85,
+  "telemetry_samples": 250,
+  "uart_log": "C:\\Users\\Administrator\\Desktop\\STM32Project\\EPS_VirtualECU\\zazu\\results\\normal_uart.log",
+  "telemetry_csv": "C:\\Users\\Administrator\\Desktop\\STM32Project\\EPS_VirtualECU\\zazu\\results\\normal_telemetry.csv",
+  "summary": "C:\\Users\\Administrator\\Desktop\\STM32Project\\EPS_VirtualECU\\zazu\\results\\normal_summary.txt"
+}

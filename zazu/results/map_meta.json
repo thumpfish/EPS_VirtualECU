@@ -1,0 +1,63 @@
+{
+  "scenario": "map",
+  "timestamp": "2026-10-25 13:54:55",
+  "renode": "C:\\Users\\Administrator\\.ac6-zazu\\renode\\bin\\Renode.exe",
+  "platform": "C:\\Users\\Administrator\\.ac6-zazu\\templates\\STM32F4_Discovery\\platform\\STM32F4_Discovery.repl",
+  "elf": "C:\\Users\\Administrator\\Desktop\\STM32Project\\EPS_VirtualECU\\build\\EPS_VirtualECU.elf",
+  "elf_sha256": "5c7e958ef447c9a7fd24eff35b26ed7fae7e4b25119292ef96dcd9b79d3ecb03",
+  "steps": [
+    {
+      "command": null,
+      "seconds": 1
+    },
+    {
+      "command": "EN 1",
+      "seconds": 1
+    },
+    {
+      "command": "SPD 0",
+      "seconds": 1
+    },
+    {
+      "command": "TRQ 0",
+      "seconds": 1
+    },
+    {
+      "command": "TRQ 1",
+      "seconds": 1
+    },
+    {
+      "command": "TRQ 3",
+      "seconds": 1
+    },
+    {
+      "command": "TRQ 8",
+      "seconds": 1
+    },
+    {
+      "command": "TRQ 15",
+      "seconds": 1
+    },
+    {
+      "command": "TRQ -1",
+      "seconds": 1
+    },
+    {
+      "command": "TRQ -3",
+      "seconds": 1
+    },
+    {
+      "command": "TRQ -8",
+      "seconds": 1
+    },
+    {
+      "command": "TRQ -15",
+      "seconds": 1
+    }
+  ],
+  "wall_time_s": 15.72,
+  "telemetry_samples": 600,
+  "uart_log": "C:\\Users\\Administrator\\Desktop\\STM32Project\\EPS_VirtualECU\\zazu\\results\\map_uart.log",
+  "telemetry_csv": "C:\\Users\\Administrator\\Desktop\\STM32Project\\EPS_VirtualECU\\zazu\\results\\map_telemetry.csv",
+  "summary": "C:\\Users\\Administrator\\Desktop\\STM32Project\\EPS_VirtualECU\\zazu\\results\\map_summary.txt"
+}
