@@ -8,14 +8,15 @@
 
 | 项目 | 值 |
 |---|---|
-| 仿真日期 | 2026-10-25 |
+| 仿真日期 | 2026-12-16 |
 | Zazu VS Code 扩展 | `ac6.zazu-simulator-1.0.7` |
 | Renode | `1.15.3.8239` |
 | 平台 | `STM32F4_Discovery`（Zazu 模板） |
 | 固件 | `build/EPS_VirtualECU.elf` |
-| ELF SHA256 | `5c7e958ef447c9a7fd24eff35b26ed7fae7e4b25119292ef96dcd9b79d3ecb03` |
+| ELF SHA256 | `302147b29bd7eeb1b46aad920b76f87572d2b8e85eb9b49ca9c13700308285d1` |
 | 工具链 | `arm-none-eabi-gcc 16.2.0` |
 | 控制代码 | `App/Src`，板级初始化 `Core/Src` |
+| CAN | bxCAN1 500 kbit/s；UART 日志中 `$CAN,1,100,...` 表明初始化与发送正常 |
 | 运行方式 | `python zazu/run_zazu.py --scenario all` |
 | 串口采集 | USART2 → Renode file backend，460800 8N1 |
 | 计时修正 | TIM3/TIM7 频率覆盖为 84 MHz；`SetGlobalQuantum 0.00003` |
@@ -199,6 +200,10 @@ PI 只负责反电动势和扰动。`normal` 场景目标 7513 mA，最大实际
    停喂狗的复位路径仍建议在实板上做一次可选测试。
 6. **命令/安全边界**：`SIM`、`FAULT`、`EN`、`TRQ` 都是无鉴权 UART 命令；
    仅用于台架/仿真，不应原样进入车辆。
+7. **CAN 只有协议层证据**：Renode 中 bxCAN 初始化、滤波器、500 kbit/s 位时序
+   和状态帧发送正常（日志中 `$CAN,1,...`），但没有收发器、终端电阻和第二
+   节点，因此没有 ACK、错误帧或 0x200 接收路径的实板证据。0x200 的编解码
+   由 `tests/can_codec/` 的主机测试覆盖。
 
 ## 7. 证据文件
 
