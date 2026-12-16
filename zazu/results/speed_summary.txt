@@ -3,7 +3,7 @@ EPS Virtual ECU - Zazu/Renode scenario: speed
 Renode: Renode v1.15.3.8239
 Platform: C:\Users\Administrator\.ac6-zazu\templates\STM32F4_Discovery\platform\STM32F4_Discovery.repl
 ELF: C:\Users\Administrator\Desktop\STM32Project\EPS_VirtualECU\build\EPS_VirtualECU.elf
-ELF SHA256: 5c7e958ef447c9a7fd24eff35b26ed7fae7e4b25119292ef96dcd9b79d3ecb03
+ELF SHA256: 302147b29bd7eeb1b46aad920b76f87572d2b8e85eb9b49ca9c13700308285d1
 Renode script: C:\Users\Administrator\Desktop\STM32Project\EPS_VirtualECU\zazu\results\speed.resc
 UART log: C:\Users\Administrator\Desktop\STM32Project\EPS_VirtualECU\zazu\results\speed_uart.log
 

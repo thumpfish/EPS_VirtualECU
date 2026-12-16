@@ -44,6 +44,8 @@ endif
 # C sources
 C_SOURCES =  \
 App/Src/eps_app.c \
+App/Src/eps_can.c \
+App/Src/eps_can_codec.c \
 App/Src/eps_control.c \
 App/Src/eps_diag.c \
 App/Src/eps_plant.c \
@@ -55,6 +57,7 @@ Core/Src/stm32f4xx_hal_msp.c \
 Core/Src/stm32f4xx_hal_timebase_tim.c \
 Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_adc.c \
 Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_adc_ex.c \
+Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_can.c \
 Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.c \
 Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c \
 Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c \
@@ -157,6 +160,10 @@ ASFLAGS = $(MCU) $(AS_DEFS) $(AS_INCLUDES) $(OPT) -Wall -fdata-sections -ffuncti
 
 CFLAGS = $(MCU) $(C_DEFS) $(C_INCLUDES) $(OPT) -Wall -fdata-sections -ffunction-sections
 
+# Extra warnings for the hand-written application layer only. CubeMX, HAL and
+# FreeRTOS sources are not -Wextra clean and must not be edited by hand.
+$(BUILD_DIR)/eps_%.o: CFLAGS += -Wextra
+
 ifeq ($(DEBUG), 1)
 CFLAGS += -g -gdwarf-2
 endif
@@ -179,6 +186,23 @@ LDFLAGS = $(MCU) -specs=nano.specs -T$(LDSCRIPT) $(LIBDIR) $(LIBS) -Wl,-Map=$(BU
 
 # default action: build all
 all: $(BUILD_DIR)/$(TARGET).elf $(BUILD_DIR)/$(TARGET).hex $(BUILD_DIR)/$(TARGET).bin
+
+ifeq ($(OS),Windows_NT)
+PYTHON ?= python
+else
+PYTHON ?= python3
+endif
+
+# Host-side regression tests: Python control model + native CAN codec tests.
+host-test:
+	$(MAKE) -C tests/can_codec test
+	$(PYTHON) tests/eps_model_test.py
+
+# Rebuild docs/images/*.png from zazu/results/*_telemetry.csv (needs matplotlib).
+plots:
+	$(PYTHON) tools/plot_telemetry.py
+
+.PHONY: host-test plots
 
 
 #######################################

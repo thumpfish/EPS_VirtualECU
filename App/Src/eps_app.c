@@ -1,4 +1,5 @@
 #include "eps_app.h"
+#include "eps_can.h"
 #include "eps_config.h"
 #include "eps_control.h"
 #include "eps_diag.h"
@@ -80,6 +81,7 @@ static void TelemetryTask(void *argument)
 {
   TickType_t last_wake = xTaskGetTickCount();
   EpsState snapshot;
+  uint32_t can_log_divider = 0U;
 
   (void)argument;
 
@@ -90,6 +92,15 @@ static void TelemetryTask(void *argument)
     taskEXIT_CRITICAL();
 
     EpsTransport_Send(&snapshot);
+
+    /* CAN runs at the telemetry rate: two status frames per 20 ms cycle. */
+    EpsCan_Service(&snapshot, &command);
+    if (++can_log_divider >= EPS_TELEMETRY_HZ)
+    {
+      can_log_divider = 0U;
+      EpsTransport_SendCan(EpsCan_GetStats());
+    }
+
     vTaskDelayUntil(&last_wake, pdMS_TO_TICKS(1000U / EPS_TELEMETRY_HZ));
   }
 }
@@ -358,6 +369,7 @@ void EpsApp_Init(void)
   state.sim_mode = 1U;
 
   EpsTransport_Init();
+  EpsCan_Init();
 
   if (HAL_ADC_Start_DMA(&hadc1, (uint32_t *)adc_dma, 2U) != HAL_OK)
   {

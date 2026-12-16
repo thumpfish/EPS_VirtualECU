@@ -62,14 +62,14 @@ For each scenario, `zazu/results/` contains:
 | File | Contents |
 |---|---|
 | `<scenario>.resc` | Generated Renode script, reproducible evidence |
-| `<scenario>_uart.log` | Raw USART2 telemetry plus `ACK`/`ERR` reply lines |
+| `<scenario>_uart.log` | Raw USART2 telemetry plus `ACK`/`ERR` reply lines and 1 Hz `$CAN` statistics |
 | `<scenario>_telemetry.csv` | Parsed `$EPS` fields (17 columns) |
 | `<scenario>_summary.txt` | Tick range, faults, transitions, final sample; `detect` also lists the first sample of each fault |
 | `<scenario>_meta.json` | Timestamp, paths, ELF SHA256, wall time |
 | `<scenario>_renode_console.log` | Renode console output |
 
-The parser ignores `ACK`/`ERR` lines, so the CSV stays compatible with the
-previous 17-field telemetry format.
+The parser ignores `ACK`/`ERR` and `$CAN` lines, so the CSV stays compatible
+with the previous 17-field telemetry format.
 
 ## Timer frequency note
 

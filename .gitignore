@@ -14,6 +14,10 @@ build/
 __pycache__/
 *.pyc
 
+# Host test binary
+tests/can_codec/can_codec_test
+tests/can_codec/can_codec_test.exe
+
 # Unused CMSIS libraries/docs (only CMSIS/Include and CMSIS/Device headers are needed by the Makefile)
 Drivers/CMSIS/Lib/
 Drivers/CMSIS/DSP/

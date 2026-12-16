@@ -1,10 +1,10 @@
 {
   "scenario": "fault",
-  "timestamp": "2026-10-25 13:55:23",
+  "timestamp": "2026-12-16 11:55:05",
   "renode": "C:\\Users\\Administrator\\.ac6-zazu\\renode\\bin\\Renode.exe",
   "platform": "C:\\Users\\Administrator\\.ac6-zazu\\templates\\STM32F4_Discovery\\platform\\STM32F4_Discovery.repl",
   "elf": "C:\\Users\\Administrator\\Desktop\\STM32Project\\EPS_VirtualECU\\build\\EPS_VirtualECU.elf",
-  "elf_sha256": "5c7e958ef447c9a7fd24eff35b26ed7fae7e4b25119292ef96dcd9b79d3ecb03",
+  "elf_sha256": "302147b29bd7eeb1b46aad920b76f87572d2b8e85eb9b49ca9c13700308285d1",
   "steps": [
     {
       "command": null,
@@ -59,7 +59,7 @@
       "seconds": 1
     }
   ],
-  "wall_time_s": 16.91,
+  "wall_time_s": 16.98,
   "telemetry_samples": 650,
   "uart_log": "C:\\Users\\Administrator\\Desktop\\STM32Project\\EPS_VirtualECU\\zazu\\results\\fault_uart.log",
   "telemetry_csv": "C:\\Users\\Administrator\\Desktop\\STM32Project\\EPS_VirtualECU\\zazu\\results\\fault_telemetry.csv",

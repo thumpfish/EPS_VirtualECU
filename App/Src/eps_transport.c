@@ -281,6 +281,42 @@ void EpsTransport_Poll(EpsCommand *command)
   }
 }
 
+void EpsTransport_SendCan(const EpsCanStats *stats)
+{
+  char buffer[96];
+  unsigned long age_ms;
+  int length;
+
+  if (stats == NULL)
+  {
+    return;
+  }
+
+  age_ms = (stats->command_rx != 0U)
+             ? (unsigned long)(HAL_GetTick() - stats->last_rx_ms)
+             : 0UL;
+
+  length = snprintf(buffer, sizeof(buffer),
+                    "$CAN,%u,%lu,%lu,%lu,%lu,%lu,%lu,%lu\r\n",
+                    (unsigned int)stats->ready,
+                    (unsigned long)stats->status_tx,
+                    (unsigned long)stats->status_tx_error,
+                    (unsigned long)stats->command_rx,
+                    (unsigned long)stats->command_rx_bad,
+                    (unsigned long)stats->command_timeouts,
+                    (unsigned long)stats->busoff_events,
+                    age_ms);
+
+  if (length > 0)
+  {
+    if (length > (int)(sizeof(buffer) - 1U))
+    {
+      length = (int)(sizeof(buffer) - 1U);
+    }
+    (void)HAL_UART_Transmit(&huart2, (uint8_t *)buffer, (uint16_t)length, 20U);
+  }
+}
+
 void EpsTransport_Send(const EpsState *state)
 {
   char buffer[192];
